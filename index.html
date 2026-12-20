@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AquaSense - Smart Water Management</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body data-theme="light">
+
+<header class="topbar">
+  <div class="brand">
+    <svg width="28" height="28" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2C8 8 5 11.5 5 15a7 7 0 0 0 14 0c0-3.5-3-7-7-13z" fill="var(--cyan)"/>
+    </svg>
+    <div>
+      <strong>AquaSense</strong>
+      <small id="tankName">My Water Tank</small>
+    </div>
+  </div>
+  <div class="top-right">
+    <span id="demoBadge" class="badge warn" hidden>DEMO MODE: simulated data</span>
+    <span id="devicePill" class="pill">Checking...</span>
+    <button id="demoToggle" class="btn ghost small">Try demo</button>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Main">
+  <a href="#home" class="tab" data-page="home">Home</a>
+  <a href="#usage" class="tab" data-page="usage">Usage &amp; Analytics</a>
+  <a href="#notifications" class="tab" data-page="notifications">Notifications <span id="unreadCount" class="count" hidden>0</span></a>
+  <a href="#settings" class="tab" data-page="settings">Settings</a>
+</nav>
+
+<main>
+
+  <!-- PAGE 1: HOME -->
+  <section id="page-home" class="page">
+    <div class="grid">
+      <article class="card">
+        <h2>Live level</h2>
+        <div class="gauge-wrap">
+          <svg viewBox="0 0 200 200" class="gauge" aria-label="Water level gauge">
+            <circle cx="100" cy="100" r="70" class="gauge-bg"/>
+            <circle id="gaugeArc" cx="100" cy="100" r="70" class="gauge-fill"
+                    stroke-dasharray="439.82" stroke-dashoffset="439.82"
+                    transform="rotate(-90 100 100)"/>
+          </svg>
+          <div class="gauge-center">
+            <span id="levelPct">--</span><small>%</small>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div><span class="label">Volume</span><strong id="volume">-- L</strong></div>
+          <div><span class="label">Capacity</span><strong id="capacity">-- L</strong></div>
+          <div><span class="label">Status</span><span id="statusBadge" class="badge">--</span></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Tank</h2>
+        <div class="tank" role="img" aria-label="Tank illustration">
+          <div class="tank-fill" id="tankFill"><div class="wave"></div></div>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Connection</h2>
+        <ul class="kv">
+          <li><span>ESP32</span><span id="espState" class="pill">--</span></li>
+          <li><span>Ultrasonic sensor</span><span id="sensorState" class="pill">--</span></li>
+          <li><span>Last updated</span><span id="lastUpdated">--</span></li>
+        </ul>
+        <p id="errorText" class="error-text" hidden></p>
+      </article>
+
+      <article class="card wide">
+        <h2>Water level over time</h2>
+        <div class="chart-box"><canvas id="levelChart"></canvas></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PAGE 2: USAGE & ANALYTICS -->
+  <section id="page-usage" class="page" hidden>
+    <h2 class="section-title">Today</h2>
+    <div class="grid stats-4">
+      <article class="card stat"><span class="label">Used today</span><strong id="dayUsed">--</strong></article>
+      <article class="card stat"><span class="label">Starting level</span><strong id="dayStart">--</strong></article>
+      <article class="card stat"><span class="label">Current level</span><strong id="dayNow">--</strong></article>
+      <article class="card stat"><span class="label">Refills</span><strong id="dayRefills">--</strong></article>
+    </div>
+    <article class="card wide">
+      <h3>Daily consumption (last 14 days)</h3>
+      <div class="chart-box"><canvas id="dailyChart"></canvas></div>
+    </article>
+
+    <h2 class="section-title">This week</h2>
+    <div class="grid stats-4">
+      <article class="card stat"><span class="label">Total (7 days)</span><strong id="weekTotal">--</strong></article>
+      <article class="card stat"><span class="label">Average per day</span><strong id="weekAvg">--</strong></article>
+      <article class="card stat"><span class="label">Highest usage day</span><strong id="weekHigh">--</strong></article>
+      <article class="card stat"><span class="label">Lowest usage day</span><strong id="weekLow">--</strong></article>
+    </div>
+
+    <h2 class="section-title">This month</h2>
+    <div class="grid stats-4">
+      <article class="card stat"><span class="label">Total this month</span><strong id="monTotal">--</strong></article>
+      <article class="card stat"><span class="label">Average per day</span><strong id="monAvg">--</strong></article>
+      <article class="card stat"><span class="label">Previous month</span><strong id="monPrev">--</strong></article>
+      <article class="card stat"><span class="label">Change vs last month</span><strong id="monChange">--</strong></article>
+    </div>
+    <article class="card wide">
+      <h3>Monthly usage (last 6 months)</h3>
+      <div class="chart-box"><canvas id="monthlyChart"></canvas></div>
+    </article>
+
+    <h2 class="section-title">Estimates and savings</h2>
+    <div class="grid stats-2">
+      <article class="card stat"><span class="label">Estimated remaining water</span><strong id="remaining">--</strong></article>
+      <article class="card stat"><span class="label">Water saved this week vs last week</span><strong id="saved">--</strong></article>
+    </div>
+  </section>
+
+  <!-- PAGE 3: NOTIFICATIONS -->
+  <section id="page-notifications" class="page" hidden>
+    <div class="toolbar">
+      <div class="filters">
+        <button class="chip active" data-filter="all">All</button>
+        <button class="chip" data-filter="unread">Unread</button>
+      </div>
+      <button id="markAllRead" class="btn ghost small">Mark all as read</button>
+    </div>
+    <div id="notifList" class="list"></div>
+
+    <article class="card">
+      <h2>Personalised alerts</h2>
+      <div class="form-grid">
+        <label>High threshold (%)
+          <input type="number" min="50" max="100" data-setting="highThr" />
+        </label>
+        <label>Low threshold (%)
+          <input type="number" min="0" max="50" data-setting="lowThr" />
+        </label>
+      </div>
+      <p class="hint">Titles and messages below are used in the notification history. {threshold} is replaced by the threshold value.</p>
+      <div id="alertEditor" class="alert-editor"></div>
+      <button id="saveAlerts" class="btn primary">Save personalised alerts</button>
+    </article>
+  </section>
+
+  <!-- PAGE 4: SETTINGS -->
+  <section id="page-settings" class="page" hidden>
+    <div class="grid">
+      <article class="card">
+        <h2>Tank configuration</h2>
+        <div class="form-grid">
+          <label>Tank name <input type="text" maxlength="40" data-setting="tankName" /></label>
+          <label>Tank height (cm) <input type="number" step="0.1" min="5" max="100" data-setting="tankHeightCm" /></label>
+          <label>Tank capacity (L) <input type="number" step="0.1" min="0.1" max="1000" data-setting="tankCapacityL" /></label>
+          <label>High-level threshold (%) <input type="number" min="50" max="100" data-setting="highThr" /></label>
+          <label>Low-level threshold (%) <input type="number" min="0" max="50" data-setting="lowThr" /></label>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Notifications</h2>
+        <div class="switch-list">
+          <label><input type="checkbox" data-setting="enOverflow" /> Overflow alerts (above high threshold)</label>
+          <label><input type="checkbox" data-setting="enRefill" /> Refill alerts (below low threshold)</label>
+          <label><input type="checkbox" data-setting="enMedium" /> 50% level alerts</label>
+          <label><input type="checkbox" data-setting="enOffline" /> Device offline alerts</label>
+          <label><input type="checkbox" data-setting="enDaily" /> Daily summaries</label>
+          <label><input type="checkbox" data-setting="enMonthly" /> Monthly summaries</label>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Report scheduling</h2>
+        <div class="form-grid">
+          <label>Daily report time <input type="time" data-setting="dailyReportTime" /></label>
+          <label>Monthly report day (1 to 28)
+            <input type="number" min="1" max="28" data-setting="monthlyReportDay" />
+          </label>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Device information</h2>
+        <ul class="kv">
+          <li><span>ESP32</span><span id="setEsp" class="pill">--</span></li>
+          <li><span>Wi-Fi</span><span id="setWifi" class="pill">--</span></li>
+          <li><span>Sensor</span><span id="setSensor" class="pill">--</span></li>
+          <li><span>Last synchronisation</span><span id="setSync">--</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h2>Personalisation</h2>
+        <div class="form-grid">
+          <label>Theme
+            <select data-setting="theme">
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </label>
+        </div>
+      </article>
+    </div>
+
+    <div class="actions">
+      <button id="saveSettings" class="btn primary">Save settings</button>
+      <button id="resetSettings" class="btn danger">Reset settings</button>
+    </div>
+  </section>
+
+</main>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="script.js"></script>
+</body>
+</html>
