@@ -1,0 +1,34 @@
+{
+  "tankName": "My Water Tank",
+  "tankHeightCm": 20,
+  "tankCapacityL": 1,
+  "highThr": 80,
+  "lowThr": 20,
+  "enOverflow": true,
+  "enRefill": true,
+  "enMedium": true,
+  "enOffline": true,
+  "enDaily": true,
+  "enMonthly": true,
+  "dailyReportTime": "21:00",
+  "monthlyReportDay": 1,
+  "theme": "dark",
+  "custom": {
+    "overflow": {
+      "title": "Water Overflow Warning",
+      "message": "Water level has exceeded {threshold}%. Check the tank."
+    },
+    "refill": {
+      "title": "Refill Required",
+      "message": "Water level is below {threshold}%. Please arrange a refill."
+    },
+    "medium": {
+      "title": "Medium Water Level",
+      "message": "Your tank is currently at {threshold}%."
+    },
+    "offline": {
+      "title": "Device Offline",
+      "message": "Your monitoring device has disconnected."
+    }
+  }
+}

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "mxa2o39py47o",
+    "category": "offline",
+    "title": "Device Offline",
+    "message": "Your monitoring device has disconnected.",
+    "level": 78,
+    "time": "2026-12-05T07:09:32.173Z",
+    "read": false
+  },
+  {
+    "id": "mxa2hjkijnsx",
+    "category": "medium",
+    "title": "Medium Water Level",
+    "message": "Your tank is currently at 50%.",
+    "level": 68,
+    "time": "2026-12-05T07:04:26.706Z",
+    "read": false
+  },
+  {
+    "id": "mxa087nb4h14",
+    "category": "medium",
+    "title": "Medium Water Level",
+    "message": "Your tank is currently at 50%.",
+    "level": 58,
+    "time": "2026-12-05T06:01:12.119Z",
+    "read": false
+  },
+  {
+    "id": "mxa05biphz9z",
+    "category": "offline",
+    "title": "Device Offline",
+    "message": "Your monitoring device has disconnected.",
+    "level": 47,
+    "time": "2026-12-05T05:58:57.169Z",
+    "read": false
+  },
+  {
+    "id": "mx9zwak3bf05",
+    "category": "medium",
+    "title": "Medium Water Level",
+    "message": "Your tank is currently at 50%.",
+    "level": 60,
+    "time": "2026-12-05T05:51:56.019Z",
+    "read": true
+  },
+  {
+    "id": "mx9w751huem6",
+    "category": "offline",
+    "title": "Device Offline",
+    "message": "Your monitoring device has disconnected.",
+    "level": 47,
+    "time": "2026-12-05T04:08:23.621Z",
+    "read": false
+  },
+  {
+    "id": "mx9w2ufgbyin",
+    "category": "offline",
+    "title": "Device Offline",
+    "message": "Your monitoring device has disconnected.",
+    "level": 51,
+    "time": "2026-12-05T04:05:03.244Z",
+    "read": false
+  },
+  {
+    "id": "mx9w2qq8eepg",
+    "category": "medium",
+    "title": "Medium Water Level",
+    "message": "Your tank is currently at 50%.",
+    "level": 51,
+    "time": "2026-12-05T04:04:58.448Z",
+    "read": false
+  },
+  {
+    "id": "mx9g6p2bdzio",
+    "category": "offline",
+    "title": "Device Offline",
+    "message": "Your monitoring device has disconnected.",
+    "level": 78,
+    "time": "2026-12-04T20:40:09.059Z",
+    "read": false
+  },
+  {
+    "id": "mx9g26twjit4",
+    "category": "overflow",
+    "title": "Water Overflow Warning",
+    "message": "Water level has exceeded 80%. Check the tank.",
+    "level": 92,
+    "time": "2026-12-04T20:36:38.804Z",
+    "read": false
+  },
+  {
+    "id": "mx9fyv6nnirb",
+    "category": "offline",
+    "title": "Device Offline",
+    "message": "Your monitoring device has disconnected.",
+    "level": 71,
+    "time": "2026-12-04T20:34:03.743Z",
+    "read": false
+  },
+  {
+    "id": "mx9fqa0w5q8m",
+    "category": "overflow",
+    "title": "Water Overflow Warning",
+    "message": "Water level has exceeded 80%. Check the tank.",
+    "level": 90,
+    "time": "2026-12-04T20:27:23.072Z",
+    "read": false
+  },
+  {
+    "id": "mx9fm7ecbkme",
+    "category": "overflow",
+    "title": "Water Overflow Warning",
+    "message": "Water level has exceeded 80%. Check the tank.",
+    "level": 84,
+    "time": "2026-12-04T20:24:13.044Z",
+    "read": false
+  },
+  {
+    "id": "mx9ff4akqrth",
+    "category": "medium",
+    "title": "Medium Water Level",
+    "message": "Your tank is currently at 50%.",
+    "level": 58,
+    "time": "2026-12-04T20:18:42.428Z",
+    "read": false
+  }
+]
